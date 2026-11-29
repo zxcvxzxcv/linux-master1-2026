@@ -26,5 +26,5 @@
 ```
 
 ## 함께 보기
-- 2차 예상문제: [zxcvxzxcv/linux-master-2026](https://zxcvxzxcv.github.io/linux-master-2026/)
+- 2차 예상문제: [linux-master2-2026](https://zxcvxzxcv.github.io/linux-master2-2026/)
 - 화면 구성 참고: [jinjin-jara/linux_master_2](https://github.com/jinjin-jara/linux_master_2)

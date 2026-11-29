@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리눅스마스터 2급 1차 · 2026 예상문제 풀이</title>
+<meta name="description" content="리눅스마스터 2급 1차 2026 출제경향 예상문제 50문항. 바로 채점·해설, 실전 모의고사, 오답노트.">
+<style>
+:root{
+  --bg:#f4f4f4; --panel:#ffffff; --ink:#151515; --muted:#6b6b6b; --line:#dcdcdc;
+  --accent:#151515; --accent-soft:#ececec; --ok:#151515; --ok-soft:#ececec; --bad:#7a7a7a; --bad-soft:#f7f7f7;
+  --code-bg:#1c1c1c; --code-ink:#e8e8e8; --radius:6px; --on-accent:#ffffff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#111111; --panel:#1a1a1a; --ink:#ededed; --muted:#9a9a9a; --line:#333333;
+    --accent:#ededed; --accent-soft:#262626; --ok:#ededed; --ok-soft:#262626; --bad:#8a8a8a; --bad-soft:#161616;
+    --code-bg:#0b0b0b; --on-accent:#111111; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 80px}
+header{padding:28px 0 8px}
+.prompt{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.prompt b{color:var(--ink);font-weight:700}
+h1{font-size:26px;margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.notice{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--accent-soft);font-size:13.5px}
+nav{display:flex;gap:6px;margin:22px 0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{white-space:nowrap;background:none;border:0;padding:12px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--ink);border-color:var(--accent)}
+nav .badge[hidden]{display:none}
+nav .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--ink);color:var(--on-accent);font-size:12px;line-height:20px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:5px 12px;font-size:13.5px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip small{opacity:.7;margin-left:3px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.bar>i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-family:var(--mono)}
+.tag{font-size:12px;color:var(--muted);margin-bottom:8px}
+.q{font-size:17.5px;font-weight:600;white-space:pre-line;margin:0 0 14px}
+pre.code{background:var(--code-bg);color:var(--code-ink);font:13.5px/1.55 var(--mono);padding:14px 16px;border-radius:10px;overflow:auto;margin:0 0 14px;white-space:pre}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .n{font-family:var(--mono);color:var(--muted);flex:none}
+.opt.pick{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.explain{margin-top:14px;padding:14px 16px;border-radius:10px;border-left:4px solid var(--ok);background:var(--ok-soft);font-size:15px}
+.explain.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain .head{font-weight:700;margin-bottom:4px}
+code{font-family:var(--mono);font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:5px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 16px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;font-family:var(--mono)}
+.center{text-align:center}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:4px 0}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.stat{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.stat .bar{margin:0}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px}
+.grid button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 0;font:12px var(--mono)}
+.grid button.done{background:var(--accent-soft);border-color:var(--accent)}
+.grid button.cur{outline:2px solid var(--accent)}
+.grid button.ok{background:var(--ok-soft);border-color:var(--ok)}
+.grid button.bad{background:var(--bad-soft);border-color:var(--bad)}
+.timer{font-family:var(--mono);font-weight:700}
+.list .item{border-top:1px solid var(--line);padding:16px 0}
+.list .item:first-child{border-top:0;padding-top:0}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8}
+footer a{color:inherit}
+@media (max-width:560px){.grid{grid-template-columns:repeat(8,1fr)}.stat{grid-template-columns:100px 1fr 60px}h1{font-size:22px}}
+
+/* 무채색: 색 대신 선 굵기·패턴으로 정답/오답 구분 */
+.opt.ok{border-width:2px;font-weight:600}
+.opt.ok .n::after{content:' ✓'}
+.opt.bad{border-style:dashed;color:var(--muted)}
+.opt.bad span:last-child{text-decoration:line-through}
+.explain.wrong{border-left-style:dashed}
+.grid button.bad{border-style:dashed;color:var(--muted)}
+.grid button.ok{border-width:2px;font-weight:700}
+.grid button.flag{background:repeating-linear-gradient(45deg,var(--accent-soft) 0 4px,var(--panel) 4px 8px);border-color:var(--ink)}
+.pass{color:var(--ink);font-weight:800}.fail{color:var(--muted);font-weight:700;text-decoration:underline}
+.notice{border:1px solid var(--line)}
+h1{font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="prompt"><b>study@lm1</b>:~$ ./practice --level 1 --year 2026</div>
+    <h1>리눅스마스터 2급 1차 · 2026 예상문제</h1>
+    <p class="sub">50문항 · 리눅스의 이해 10 + 리눅스 설치 10 + 기본 명령어 30</p>
+    <p class="notice">※ 실제 기출 원문이 아니라, 공개 기출의 출제 범위와 2026년 출제 흐름(Rocky Linux 9, GRUB2, GPT·UEFI, systemd 등)을 반영해 직접 만든 예상문제입니다.</p>
+  </header>
+
+  <nav>
+    <button data-tab="practice" class="on">문제풀이</button>
+    <button data-tab="mock">실전 모의고사</button>
+    <button data-tab="notes">오답노트 <span class="badge" id="noteBadge" hidden>0</span></button>
+  </nav>
+
+  <main id="view"></main>
+
+  <footer>
+    진행 상황은 이 브라우저(localStorage)에만 저장됩니다.<br>
+    구성 참고: <a href="https://github.com/jinjin-jara/linux_master_2" target="_blank" rel="noopener">jinjin-jara/linux_master_2</a>
+  </footer>
+</div>
+
+<script src="data/questions.js"></script>
+<script>
+(function(){
+  'use strict';
+  var SET = window.QUESTION_SETS[0];
+  var QS = SET.questions;
+  var BY_ID = {}; QS.forEach(function(q){ BY_ID[q.id] = q; });
+  var MARK = ['①','②','③','④'];
+  var CFG = window.EXAM_CONFIG;
+  var SUBJECT = CFG.subjects;
+  var SUBJECT_KEYS = Object.keys(SUBJECT).map(Number);
+  var TOPIC = {}, TOPIC_ORDER = CFG.topics.map(function(t){ TOPIC[t[0]] = t[1]; return t[0]; });
+  var MOCK_MIN = CFG.minutes, POINT = 100 / QS.length, PASS = 60;
+  var KEY = 'lm1-2026-v1';
+
+  // ---------- 저장 ----------
+  function load(){
+    try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s) return s; }catch(e){}
+    return {};
+  }
+  var st = load();
+  st.practice = st.practice || { answers:{}, filter:'ALL', idx:0, retry:null };
+  st.wrong = st.wrong || {};          // id -> true (틀린 적 있고 아직 못 맞힌 문제)
+  st.mock = st.mock || null;          // { order, answers, flags, start, idx, result }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} badge(); }
+
+  // ---------- 표시 도우미 ----------
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(s){ return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>'); }
+  function qHead(q){
+    return '<div class="tag">' + esc(SUBJECT[q.subject]) + ' · ' + esc(TOPIC[q.topic] || '') + '</div>' +
+      '<p class="q">' + q.no + '. ' + fmt(q.q) + '</p>' +
+      (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '');
+  }
+  function explainBox(q, chosen){
+    var ok = chosen === q.answer;
+    return '<div class="explain' + (ok ? '' : ' wrong') + '"><div class="head">' +
+      (ok ? '✓ 정답이에요' : '✗ 오답 · 정답은 ' + MARK[q.answer] + ' ' + esc(q.options[q.answer])) +
+      '</div>' + fmt(q.explain) + '</div>';
+  }
+  var view = document.getElementById('view');
+  var tab = 'practice';
+  var timerId = null;
+
+  function badge(){
+    var n = Object.keys(st.wrong).length, b = document.getElementById('noteBadge');
+    b.textContent = n; b.hidden = n === 0;
+  }
+
+  // ---------- 문제풀이 ----------
+  function practiceList(){
+    var p = st.practice;
+    if(p.retry) return p.retry.map(function(id){ return BY_ID[id]; }).filter(Boolean);
+    return QS.filter(function(q){
+      return p.filter === 'ALL' || p.filter === 's' + q.subject || p.filter === q.topic;
+    });
+  }
+  function renderPractice(){
+    var p = st.practice, list = practiceList();
+    var chips = [['ALL','전체',QS.length]].concat(SUBJECT_KEYS.map(function(k){
+      return ['s' + k, SUBJECT[k], QS.filter(function(q){ return q.subject === k; }).length]; })).concat(
+      TOPIC_ORDER.map(function(t){ return [t, TOPIC[t], QS.filter(function(q){return q.topic===t;}).length]; }));
+    var html = '<div class="chips">' + chips.map(function(c){
+      return '<button class="chip' + (!p.retry && p.filter === c[0] ? ' on' : '') + '" data-filter="' + c[0] + '">' +
+        esc(c[1]) + '<small>' + c[2] + '</small></button>';
+    }).join('') + '</div>';
+
+    if(p.idx >= list.length){ view.innerHTML = html + practiceResult(list); bindPractice(); return; }
+
+    var q = list[p.idx], chosen = p.answers[q.id];
+    var answered = list.filter(function(x){ return p.answers[x.id] !== undefined; });
+    var correct = answered.filter(function(x){ return p.answers[x.id] === x.answer; }).length;
+    html += '<div class="meta"><span>' + (p.retry ? '틀린 문제 다시 풀기 · ' : '') + (p.idx + 1) + ' / ' + list.length +
+      '</span><span>정답 ' + correct + ' / ' + answered.length + '</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(p.idx / list.length * 100) + '%"></i></div>' +
+      '<div class="card">' + qHead(q) + '<div class="opts">' +
+      q.options.map(function(o, i){
+        var cls = '';
+        if(chosen !== undefined){ if(i === q.answer) cls = ' ok'; else if(i === chosen) cls = ' bad'; }
+        return '<button class="opt' + cls + '" data-opt="' + i + '"' + (chosen !== undefined ? ' disabled' : '') +
+          '><span class="n">' + MARK[i] + '</span><span>' + fmt(o) + '</span></button>';
+      }).join('') + '</div>' +
+      (chosen !== undefined ? explainBox(q, chosen) : '') +
+      '<div class="row"><button class="btn" data-prev' + (p.idx === 0 ? ' disabled' : '') + '>← 이전</button>' +
+      (chosen !== undefined ? '<button class="btn" data-reset-one>다시 풀기</button>' : '') +
+      '<button class="btn primary" data-next>' + (chosen !== undefined ? '다음 →' : '건너뛰기 →') + '</button></div>' +
+      '</div><div class="hint">1~4 선택 · ← → 이동</div>';
+    view.innerHTML = html;
+    bindPractice();
+  }
+  function practiceResult(list){
+    var p = st.practice;
+    var ans = list.filter(function(q){ return p.answers[q.id] !== undefined; });
+    var ok = ans.filter(function(q){ return p.answers[q.id] === q.answer; }).length;
+    var wrongIds = ans.filter(function(q){ return p.answers[q.id] !== q.answer; }).map(function(q){ return q.id; });
+    return '<div class="card center"><div class="prompt">$ echo $SCORE</div>' +
+      '<div class="big">' + ok + ' / ' + list.length + '</div>' +
+      '<p class="sub">풀지 않은 문제 ' + (list.length - ans.length) + '개 · 틀린 문제 ' + wrongIds.length + '개</p>' +
+      '<div class="row" style="justify-content:center">' +
+      (wrongIds.length ? '<button class="btn primary" data-retry="' + wrongIds.join(',') + '">틀린 문제만 다시</button>' : '') +
+      '<button class="btn" data-restart>처음부터 다시</button></div></div>';
+  }
+  function bindPractice(){
+    var p = st.practice;
+    view.querySelectorAll('[data-filter]').forEach(function(b){ b.onclick = function(){
+      p.filter = b.getAttribute('data-filter'); p.idx = 0; p.retry = null; save(); renderPractice();
+    }; });
+    view.querySelectorAll('[data-opt]').forEach(function(b){ b.onclick = function(){ choosePractice(+b.getAttribute('data-opt')); }; });
+    var el;
+    if((el = view.querySelector('[data-prev]'))) el.onclick = function(){ if(p.idx > 0){ p.idx--; save(); renderPractice(); } };
+    if((el = view.querySelector('[data-next]'))) el.onclick = function(){ p.idx++; save(); renderPractice(); };
+    if((el = view.querySelector('[data-reset-one]'))) el.onclick = function(){
+      delete p.answers[practiceList()[p.idx].id]; save(); renderPractice();
+    };
+    if((el = view.querySelector('[data-retry]'))) el.onclick = function(){
+      p.retry = el.getAttribute('data-retry').split(',');
+      p.retry.forEach(function(id){ delete p.answers[id]; }); p.idx = 0; save(); renderPractice();
+    };
+    if((el = view.querySelector('[data-restart]'))) el.onclick = function(){
+      practiceList().forEach(function(q){ delete p.answers[q.id]; }); p.idx = 0; p.retry = null; save(); renderPractice();
+    };
+  }
+  function choosePractice(i){
+    var p = st.practice, q = practiceList()[p.idx];
+    if(!q || p.answers[q.id] !== undefined) return;
+    p.answers[q.id] = i;
+    if(i === q.answer) delete st.wrong[q.id]; else st.wrong[q.id] = true;
+    save(); renderPractice();
+  }
+
+  // ---------- 실전 모의고사 ----------
+  function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function mockQs(){ return st.mock.order.map(function(id){ return BY_ID[id]; }); }
+  function leftSec(){ return Math.max(0, MOCK_MIN * 60 - Math.floor((Date.now() - st.mock.start) / 1000)); }
+  function mmss(s){ return String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0'); }
+
+  function renderMock(){
+    clearInterval(timerId);
+    var m = st.mock;
+    if(!m){
+      view.innerHTML = '<div class="card center"><div class="prompt">$ sudo ./exam --start</div>' +
+        '<div class="big">' + QS.length + '문항 · ' + MOCK_MIN + '분</div>' +
+        '<p class="sub">범위 순서는 유지하고 범위 안에서 문항 순서를 섞어요.<br>제출할 때까지 정답은 보이지 않고, 문항당 ' + POINT + '점 · ' + PASS + '점 이상이면 합격 기준이에요.</p>' +
+        '<div class="row" style="justify-content:center"><button class="btn primary" data-start>시작하기</button></div></div>';
+      view.querySelector('[data-start]').onclick = function(){
+        var order = [];
+        SUBJECT_KEYS.forEach(function(k){ order = order.concat(shuffle(QS.filter(function(q){ return q.subject === k; }))); });
+        st.mock = { order: order.map(function(q){ return q.id; }), answers:{}, flags:{}, start: Date.now(), idx:0, result:null };
+        save(); renderMock();
+      };
+      return;
+    }
+    if(m.result){ renderMockResult(); return; }
+    if(leftSec() === 0){ submitMock(); return; }
+
+    var qs = mockQs(), q = qs[m.idx], chosen = m.answers[q.id];
+    var done = Object.keys(m.answers).length;
+    view.innerHTML =
+      '<div class="meta"><span>' + (m.idx + 1) + ' / ' + qs.length + ' · 푼 문항 ' + done + '</span>' +
+      '<span>남은 시간 <span class="timer" id="timer">' + mmss(leftSec()) + '</span></span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(done / qs.length * 100) + '%"></i></div>' +
+      '<div class="card">' + qHead(Object.assign({}, q, { no: m.idx + 1 })) + '<div class="opts">' +
+      q.options.map(function(o, i){
+        return '<button class="opt' + (chosen === i ? ' pick' : '') + '" data-opt="' + i + '"><span class="n">' + MARK[i] + '</span><span>' + fmt(o) + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="row"><button class="btn" data-prev' + (m.idx === 0 ? ' disabled' : '') + '>← 이전</button>' +
+      '<button class="btn" data-flag>' + (m.flags[q.id] ? '★ 표시 해제' : '☆ 나중에 보기') + '</button>' +
+      '<button class="btn primary" data-next>' + (m.idx === qs.length - 1 ? '처음으로' : '다음 →') + '</button></div>' +
+      '<div class="grid">' + qs.map(function(x, i){
+        var c = (m.answers[x.id] !== undefined ? ' done' : '') + (m.flags[x.id] ? ' flag' : '') + (i === m.idx ? ' cur' : '');
+        return '<button class="' + c.trim() + '" data-go="' + i + '">' + (i + 1) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="row"><button class="btn danger" data-quit>그만두기</button><button class="btn primary" data-submit>제출하기</button></div>' +
+      '</div><div class="hint">1~4 선택 · ← → 이동</div>';
+
+    view.querySelectorAll('[data-opt]').forEach(function(b){ b.onclick = function(){ chooseMock(+b.getAttribute('data-opt')); }; });
+    view.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ m.idx = +b.getAttribute('data-go'); save(); renderMock(); }; });
+    view.querySelector('[data-prev]').onclick = function(){ if(m.idx > 0){ m.idx--; save(); renderMock(); } };
+    view.querySelector('[data-next]').onclick = function(){ m.idx = (m.idx + 1) % qs.length; save(); renderMock(); };
+    view.querySelector('[data-flag]').onclick = function(){ if(m.flags[q.id]) delete m.flags[q.id]; else m.flags[q.id] = true; save(); renderMock(); };
+    view.querySelector('[data-quit]').onclick = function(){ if(confirm('모의고사를 그만두고 기록을 지울까요?')){ st.mock = null; save(); renderMock(); } };
+    view.querySelector('[data-submit]').onclick = function(){
+      var left = qs.length - Object.keys(m.answers).length, fl = Object.keys(m.flags).length;
+      var msg = '제출할까요?' + (left ? '\n안 푼 문항 ' + left + '개' : '') + (fl ? '\n나중에 보기 ' + fl + '개' : '');
+      if(confirm(msg)) submitMock();
+    };
+    timerId = setInterval(function(){
+      var t = document.getElementById('timer'); if(!t){ clearInterval(timerId); return; }
+      var s = leftSec(); t.textContent = mmss(s); if(s === 0){ clearInterval(timerId); submitMock(); }
+    }, 1000);
+  }
+  function chooseMock(i){
+    var m = st.mock, q = mockQs()[m.idx];
+    m.answers[q.id] = i;
+    if(m.idx < m.order.length - 1) m.idx++;
+    save(); renderMock();
+  }
+  function submitMock(){
+    var m = st.mock, qs = mockQs(), ok = 0;
+    qs.forEach(function(q){
+      var a = m.answers[q.id];
+      if(a === q.answer){ ok++; delete st.wrong[q.id]; } else st.wrong[q.id] = true;
+    });
+    m.result = { correct: ok, score: Math.round(ok * POINT * 100) / 100, sec: MOCK_MIN * 60 - leftSec() };
+    save(); renderMock();
+  }
+  function renderMockResult(){
+    var m = st.mock, r = m.result, qs = mockQs();
+    function rows(keyFn, keys, label){
+      return keys.map(function(k){
+        var g = qs.filter(function(q){ return keyFn(q) === k; }); if(!g.length) return '';
+        var ok = g.filter(function(q){ return m.answers[q.id] === q.answer; }).length, pct = Math.round(ok / g.length * 100);
+        return '<div class="stat"><span>' + esc(label(k)) + '</span><div class="bar"><i style="width:' + pct + '%;' +
+          (pct < 60 ? 'background:var(--muted)' : '') + '"></i></div><span>' + ok + '/' + g.length + '</span></div>';
+      }).join('');
+    }
+    view.innerHTML = '<div class="card"><div class="center"><div class="prompt">$ cat result.log</div>' +
+      '<div class="big">' + r.score + '점</div>' +
+      '<p class="' + (r.score >= PASS ? 'pass' : 'fail') + '">' + (r.score >= PASS ? '합격 기준 통과' : '합격 기준 미달') + '</p>' +
+      '<p class="sub">' + r.correct + ' / ' + qs.length + ' 정답 · 걸린 시간 ' + mmss(r.sec) + '</p></div>' +
+      '<h3>범위별</h3>' + rows(function(q){ return q.subject; }, SUBJECT_KEYS, function(k){ return SUBJECT[k]; }) +
+      '<h3>주제별</h3>' + rows(function(q){ return q.topic; }, TOPIC_ORDER, function(k){ return TOPIC[k]; }) +
+      '<h3>문항별 확인</h3><div class="grid">' + qs.map(function(q, i){
+        return '<button class="' + (m.answers[q.id] === q.answer ? 'ok' : 'bad') + '" data-review="' + i + '">' + (i + 1) + '</button>';
+      }).join('') + '</div><div id="review"></div>' +
+      '<div class="row"><button class="btn" data-notes>오답노트 보기</button><button class="btn primary" data-again>새로 풀기</button></div></div>';
+    view.querySelectorAll('[data-review]').forEach(function(b){ b.onclick = function(){
+      var q = qs[+b.getAttribute('data-review')], a = m.answers[q.id];
+      document.getElementById('review').innerHTML = '<div class="card" style="margin-top:14px">' + qHead(q) +
+        '<div class="opts">' + q.options.map(function(o, i){
+          var c = i === q.answer ? ' ok' : (i === a ? ' bad' : '');
+          return '<button class="opt' + c + '" disabled><span class="n">' + MARK[i] + '</span><span>' + fmt(o) + '</span></button>';
+        }).join('') + '</div>' + (a === undefined ? '<div class="explain wrong"><div class="head">안 푼 문항 · 정답은 ' + MARK[q.answer] + '</div>' + fmt(q.explain) + '</div>' : explainBox(q, a)) + '</div>';
+    }; });
+    view.querySelector('[data-again]').onclick = function(){ st.mock = null; save(); renderMock(); };
+    view.querySelector('[data-notes]').onclick = function(){ go('notes'); };
+  }
+
+  // ---------- 오답노트 ----------
+  function renderNotes(){
+    var ids = Object.keys(st.wrong).filter(function(id){ return BY_ID[id]; })
+      .sort(function(a, b){ return BY_ID[a].no - BY_ID[b].no; });
+    if(!ids.length){ view.innerHTML = '<div class="card empty">틀린 문제가 없어요<br>문제풀이나 모의고사에서 틀린 문제가 여기 모여요.</div>'; return; }
+    view.innerHTML = '<div class="row" style="margin:0 0 12px"><span class="sub">틀린 문제 ' + ids.length + '개 · 다시 맞히면 자동으로 빠져요</span>' +
+      '<button class="btn primary" data-retry-all>전부 다시 풀기</button></div>' +
+      '<div class="card list">' + ids.map(function(id){
+        var q = BY_ID[id];
+        return '<div class="item">' + qHead(q) + '<div class="explain"><div class="head">정답 ' + MARK[q.answer] + ' ' + esc(q.options[q.answer]) + '</div>' + fmt(q.explain) + '</div></div>';
+      }).join('') + '</div>';
+    view.querySelector('[data-retry-all]').onclick = function(){
+      var p = st.practice; p.retry = ids.slice(); ids.forEach(function(id){ delete p.answers[id]; }); p.idx = 0; save(); go('practice');
+    };
+  }
+
+  // ---------- 탭 · 키보드 ----------
+  function go(t){
+    tab = t; clearInterval(timerId);
+    document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
+    if(t === 'practice') renderPractice(); else if(t === 'mock') renderMock(); else renderNotes();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('nav button').forEach(function(b){ b.onclick = function(){ go(b.getAttribute('data-tab')); }; });
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var n = '1234'.indexOf(e.key);
+    var inMock = tab === 'mock' && st.mock && !st.mock.result;
+    if(n >= 0){ if(tab === 'practice') choosePractice(n); else if(inMock) chooseMock(n); return; }
+    var btn = null;
+    if(e.key === 'ArrowRight') btn = view.querySelector('[data-next]');
+    if(e.key === 'ArrowLeft') btn = view.querySelector('[data-prev]');
+    if(btn && !btn.disabled) btn.click();
+  });
+  badge();
+  go('practice');
+})();
+</script>
+</body>
+</html>
